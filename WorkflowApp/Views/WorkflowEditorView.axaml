@@ -1,0 +1,70 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vm="using:WorkflowApp.ViewModels" xmlns:models="using:WorkflowApp.Models" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600" x:Class="WorkflowApp.Views.WorkflowEditorView" x:DataType="vm:WorkflowEditorViewModel">
+    <UserControl.DataContext>
+        <vm:WorkflowEditorViewModel />
+    </UserControl.DataContext>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        
+        <!-- 工具栏 -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10" Spacing="10">
+            <TextBlock Text="工作流编辑器" FontSize="18" FontWeight="Bold" />
+            <Button Content="添加开始节点" Command="{Binding AddStartNodeCommand}" />
+            <Button Content="添加任务节点" Command="{Binding AddTaskNodeCommand}" />
+            <Button Content="添加结束节点" Command="{Binding AddEndNodeCommand}" />
+            <Button Content="删除选中" Command="{Binding DeleteSelectedCommand}" />
+        </StackPanel>
+        
+        <!-- 工作流画布 -->
+        <Canvas Grid.Row="1" x:Name="WorkflowCanvas" Background="#F0F0F0">
+            <!-- 节点 -->
+            <ItemsControl ItemsSource="{Binding Nodes}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:WorkflowNode">
+                        <Border Width="{Binding Width}" Height="{Binding Height}" Canvas.Left="{Binding Position.X}" Canvas.Top="{Binding Position.Y}" Background="#FFFFFF" BorderBrush="#333" BorderThickness="1" CornerRadius="4" Cursor="Hand">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                
+                                <!-- 节点标题 -->
+                                <Border Grid.Row="0" Background="#E0E0E0" Padding="5">
+                                    <TextBlock Text="{Binding Title}" FontWeight="Bold" TextAlignment="Center" />
+                                </Border>
+                                
+                                <!-- 节点内容 -->
+                                <TextBlock Grid.Row="1" Text="{Binding Type}" TextAlignment="Center" VerticalAlignment="Center" />
+                                
+                                <!-- 输入输出端口 -->
+                                <Grid Grid.Row="2" ColumnDefinitions="*,*">
+                                    <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left" Margin="5">
+                                        <ItemsControl ItemsSource="{Binding Inputs}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Ellipse Width="10" Height="10" Fill="#007AFF" Margin="2" />
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="5">
+                                        <ItemsControl ItemsSource="{Binding Outputs}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Ellipse Width="10" Height="10" Fill="#FF3B30" Margin="2" />
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Canvas>
+    </Grid>
+</UserControl>
